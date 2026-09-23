@@ -19,7 +19,7 @@ manifest:
       remote: infineon-github
       repo-path: ifx-zephyr
       path: ifx-zephyr
-      revision: 41d10b59730406bbab4ca9f1fbbe9e96aafb4966
+      revision: 0c13cacffa0f36029a94a1d476e62e011073a863
       import:
         # By using name-allowlist we can clone only the modules that are
         # strictly needed by the application.
@@ -59,7 +59,7 @@ manifest:
       path: modules/hal/infineon/ml-tflite-micro/mtb-ml-tflite-micro
 
     # -----------------------------------------------------------------------
-    # Downstream Hal Infineon with support for ML middleware.
+    # Upstream Infineon HAL.
     # -----------------------------------------------------------------------
     - name: hal_infineon
       remote: infineon-github
@@ -81,5 +81,5 @@ manifest:
     - name: ifx-zephyr-stl
       remote: infineon-github
       repo-path: ifx-zephyr-stl
-      revision: a2c11e2c9f349b047e4e68ed48a0a80cd8638985
+      revision: e080389df6d2660a739ba752428e88cf4aa6a417
       path: modules/lib/ifx-zephyr-stl
