@@ -10,9 +10,11 @@ common:
   platform_allow:
     - cy8cproto_041tp
     - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
   integration_platforms:
     - cy8cproto_041tp
     - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
 
 tests:
   sample.post.mtb_stl:
