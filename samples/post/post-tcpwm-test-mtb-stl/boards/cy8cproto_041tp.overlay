@@ -112,7 +112,7 @@
 
 		/*
 		 * PWM gate/kill test: TCPWM PWM 4 verifies that the
-		 * kill mechanism correctly stops PWM output.
+		 * software kill mechanism stops the PWM counter.
 		 *
 		 * Clock: pwm0_4 -> peri_clk_div7 (assigned above)
 		 */
