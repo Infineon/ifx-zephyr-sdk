@@ -12,10 +12,10 @@ TCPWM instances, clocks, and GPIOs.
 Hardware Setup
 **************
 
-Use ``kit_psc3m5_evk`` or ``cy8cproto_041tp`` with the MTB-STL module available
-in the west workspace. Feedback differs by hardware:
+Use ``kit_psc3m5_evk``, ``kit_psc3m6_eval``, or ``cy8cproto_041tp`` with the
+MTB-STL module available in the west workspace. Feedback differs by hardware:
 
-* PSC3M5: no feedback jumper is required. PWM1_5 on P4.2 uses internal
+* PSC3M5 and PSC3M6: no feedback jumper is required. PWM1_5 on P4.2 uses internal
   line-output status; the configured P6.4 input is not sampled by this path.
   The separate gate/kill test uses PWM1_4 on P4.0.
 * CY8CPROTO-041TP: connect P2.2 (PWM0_3 output) to P2.3 (GPIO input). The
@@ -33,7 +33,7 @@ All three wrappers run at boot without runtime permission:
   progress and interrupt completion using vendor timing limits.
 * ``CONFIG_POST_MTB_STL_PWM`` / ``mtb_stl_pwm`` checks a nominal one-third
   duty cycle. The accepted sampled LOW/HIGH ratio is between 1.875 and 2.125.
-  PSC3M5 internal feedback does not test external pin continuity.
+  PSC3M5/PSC3M6 internal feedback does not test external pin continuity.
 * ``CONFIG_POST_MTB_STL_PWM_GATEKILL`` / ``mtb_stl_pwm_gatekill`` first
   verifies counter movement, issues software kill, then verifies stopping.
   It does not test an external kill-input route. A counter that was already
@@ -72,7 +72,8 @@ From the west workspace root:
      ifx-zephyr-sdk/samples/post/post-tcpwm-test-mtb-stl
    west flash -d build-post-tcpwm
 
-Use ``-b cy8cproto_041tp`` with a separate build directory for the PSoC4 board.
+Use ``-b kit_psc3m6_eval/psc3m6ges3ahq1`` for PSC3M6 or
+``-b cy8cproto_041tp`` for PSoC4, with a separate build directory.
 
 Results
 *******
