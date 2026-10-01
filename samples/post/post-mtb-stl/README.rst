@@ -9,7 +9,7 @@ Overview
 This sample demonstrates the Power-On Self Test (POST) subsystem with
 Infineon's MTB-STL (ModusToolbox Self-Test Library) integration for PSoC
 devices. Board configuration files enable startup-register, CPU, RAM, stack,
-flash, GPIO, watchdog, interrupt, clock, and DMA tests, plus FPU on PSC3M5.
+flash, GPIO, watchdog, interrupt, clock, and DMA tests, plus FPU on PSC3M5/PSC3M6.
 After boot POST, ``main()`` calls ``post_get_summary()`` and prints the stored
 results without rerunning the tests.
 
@@ -22,7 +22,7 @@ binding.
 Requirements
 ************
 
-* ``cy8cproto_041tp`` or ``kit_psc3m5_evk``
+* ``cy8cproto_041tp``, ``kit_psc3m5_evk``, or ``kit_psc3m6_eval``
 * The workspace and vendor assets prepared using the
   `SDK setup instructions <../../../README.md#mtb-stl-post-tests>`_
 * A serial console connected before reset to capture boot results
@@ -32,8 +32,8 @@ Requirements
 The overlays reserve TCPWM and DMA resources for POST. The GPIO self-test
 changes pin states; disconnect external loads or drivers on tested GPIOs.
 The flash test calculates its reference checksum during the build and supports
-standalone images only. MCUboot, TF-M, and partitioned/offset images are rejected
-while the flash test is enabled.
+standalone images only. MCUboot, TF-M, ``CONFIG_USE_DT_CODE_PARTITION``, and
+nonzero flash/ROM start offsets are rejected while the flash test is enabled.
 
 Enabled Tests and Limits
 ************************
@@ -49,7 +49,7 @@ All run at boot; only the entries noted below have runtime permission.
 * ``CONFIG_POST_MTB_STL_PROGRAM_FLOW`` / ``mtb_stl_program_flow``: the
   vendor's instrumented path, not continuous application flow monitoring.
 * ``CONFIG_POST_MTB_STL_FPU`` / ``mtb_stl_fpu``: FPU register checkerboard,
-  PSC3M5 only here, also runtime-enabled.
+  PSC3M5/PSC3M6 here, also runtime-enabled.
 * ``CONFIG_POST_MTB_STL_RAM_MARCH`` / ``mtb_stl_ram_march``: boot-only
   destructive test of the overlay's application RAM region using an
   exclusive save buffer outside ``zephyr,sram``. The protected prefix and
@@ -63,7 +63,7 @@ All run at boot; only the entries noted below have runtime permission.
   the checksum and all later bytes. Not whole-flash coverage or cryptographic
   authentication.
 * ``CONFIG_POST_MTB_STL_GPIO`` / ``mtb_stl_gpio``: boot-only pull-up/pull-down
-  checks. Both overlays currently select P3.0/P3.1 via
+  checks. All three overlays currently select P3.0/P3.1 via
   ``gpio-port-masks = [00 00 00 03]``; disconnect conflicting loads/drivers.
 * ``CONFIG_POST_MTB_STL_WDT`` / ``mtb_stl_wdt``: deliberately resets once,
   then recognizes the watchdog reset cause. Capture console output across
@@ -80,7 +80,7 @@ All run at boot; only the entries noted below have runtime permission.
 * ``CONFIG_POST_MTB_STL_STARTUP_CFGREG`` /
   ``mtb_stl_run_startup_cfgreg``: read-only verification at ``POST_KERNEL``,
   priority 51, also runtime-enabled. It never saves a new reference.
-  ``CONFIG_POST_MTB_STL_SAVE_STARTUP_CFGREG`` is enabled on both boards to
+  ``CONFIG_POST_MTB_STL_SAVE_STARTUP_CFGREG`` is enabled on all three boards to
   expose the explicit save API and shell command, not an automatic save test.
 
 ``CONFIG_POST_MTB_STL_STACK_MARCH`` / ``mtb_stl_stack_march`` is available in
@@ -88,6 +88,23 @@ the module but is not enabled by these board configurations. It tests the
 active main stack at boot, reserves twice the usable stack size for backup,
 preserves live frames, and destroys unused contents. Its exclusions and
 configuration constraints are documented in the memory-domain README.
+
+PSC3M6 Memory Layout
+*******************
+
+The ``kit_psc3m6_eval`` overlay places the CPU PC helpers at ``0x12015554``
+and ``0x1201aaa8``, within the board's 512 KiB flash window starting at
+``0x12000000``. The board's ``kit_psc3m6_eval_partition_512k.dtsi`` defines
+a separate 216 KiB ``slot0_partition``; this sample uses a standalone
+flash-base image, not ``CONFIG_USE_DT_CODE_PARTITION``.
+Both helpers are four-byte aligned.
+The linker reserves the intervening space and checks placement and overlap.
+
+Of the 128 KiB SRAM, the first 8 KiB is protected from RAM March testing.
+The test covers ``0x34002000`` through ``0x3401fdff``. The final 512 bytes,
+``0x3401fe00`` through ``0x3401ffff``, form the exclusive save buffer and
+are excluded from ``zephyr,sram``. The linker checks that boot stacks remain
+in the protected prefix and application data/BSS remain inside the test region.
 
 Startup Reference Provisioning
 ******************************
@@ -105,7 +122,7 @@ a match against the newly saved values.
    satisfy the zero-failures harness. This sample never provisions on its own,
    even if the provisioning option is enabled.
 
-Both sample board configurations enable
+All three sample board configurations enable
 ``CONFIG_POST_MTB_STL_SAVE_STARTUP_CFGREG`` by default, making
 ``stl_startup save`` available without an extra build option. For example,
 from the west workspace root:
@@ -115,8 +132,9 @@ from the west workspace root:
    west build -b kit_psc3m5_evk -d build-post-core \
      ifx-zephyr-sdk/samples/post/post-mtb-stl
 
-Use ``-b cy8cproto_041tp`` with a separate directory for PSoC4. After checking
-the checkpoint and storage requirements below, flash the sample image
+Use ``-b cy8cproto_041tp`` for PSoC4 or ``-b kit_psc3m6_eval`` for PSC3M6,
+with a separate build directory for each board. After checking the checkpoint
+and storage requirements below, flash the sample image
 using a procedure that preserves any existing reference. The command is
 available only when both ``CONFIG_SHELL`` and the SAVE option are enabled.
 Enabling SAVE does not invoke it. The module's Kconfig default remains off
@@ -214,7 +232,8 @@ From the west workspace root:
      ifx-zephyr-sdk/samples/post/post-mtb-stl
    west flash -d build-post-core
 
-Use ``-b cy8cproto_041tp`` with a separate build directory for the PSoC4 board.
+Use ``-b cy8cproto_041tp`` for PSoC4 or ``-b kit_psc3m6_eval`` for PSC3M6,
+with a separate build directory for each board.
 
 Sample Output
 =============
@@ -243,7 +262,7 @@ The sample enables the POST shell module, providing the following commands:
 * ``post run --all`` - Execute all runtime-permitted tests
 * ``post status`` - Show results of previously executed tests
 * ``stl_startup save`` - Explicitly save a blank startup reference and report
-  the result; enabled by default on both sample boards, absent if SAVE is disabled
+  the result; enabled by default on all three sample boards, absent if SAVE is disabled
 
 Use ``post list`` to obtain IDs for the current build. Boot-only and destructive
 tests are not rerun by the runtime command. FPU, stack-pattern, flash-checksum,

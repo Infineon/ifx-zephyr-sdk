@@ -1,8 +1,8 @@
 # Infineon Zephyr SDK
 
 This repository contains the Infineon Zephyr SDK: a collection of sample applications and board
-support targeting Infineon PSE84 hardware, together with the west manifest that ties the full
-software stack together.  Using `west init` against this repo pulls in the Zephyr kernel,
+support targeting Infineon PSE84, PSC3M5, PSC3M6, and PSoC4 hardware, together with the west
+manifest that ties the full software stack together.  Using `west init` against this repo pulls in the Zephyr kernel,
 standard Zephyr modules, and Infineon-specific dependencies (ML Middleware, TFLite Micro
 precompiled libraries, and the Infineon HAL) in one step.
 
@@ -98,7 +98,7 @@ root (`workspace\`).
 
 | Sample | Description |
 |--------|-------------|
-| [MTB-STL POST tests](#mtb-stl-post-tests) | Eight power-on self-test samples running Infineon MTB-STL safety tests on PSC3M5 and PSoC4 |
+| [MTB-STL POST tests](#mtb-stl-post-tests) | Eight power-on self-test samples running Infineon MTB-STL safety tests on PSC3M5, PSC3M6, and PSoC4; board coverage varies by sample |
 | [emusb/vendor_bulk](#emusbvendor_bulk) | High-speed USB vendor-class bulk device on PSE84 using SEGGER emUSB-Device |
 | [lvgl-7in](#lvgl-7in)\* | LVGL display sample for the PSE84 Eval Kit's 7″ Waveshare display |
 | [ml-middleware](#ml-middleware)\* | DEEPCRAFT Studio model on PSE84 through the Infineon ML Middleware (NNLite or Ethos-U55) |
@@ -115,7 +115,7 @@ limitations.
 
 | Sample | Tests | Board configurations |
 |--------|-------|----------------------|
-| [post-mtb-stl](samples/post/post-mtb-stl/README.rst) | CPU, RAM/stack/flash, GPIO, watchdog, interrupt, clock, DMA and startup registers; FPU on PSC3M5 | PSC3M5, PSoC4 |
+| [post-mtb-stl](samples/post/post-mtb-stl/README.rst) | CPU, RAM/stack/flash, GPIO, watchdog, interrupt, clock, DMA and startup registers; FPU on PSC3M5/PSC3M6 | PSC3M5, PSC3M6, PSoC4 |
 | [post-tcpwm-test-mtb-stl](samples/post/post-tcpwm-test-mtb-stl/README.rst) | Counter, PWM duty cycle and PWM gate/kill | PSC3M5, PSoC4 |
 | [post-i2c-test-mtb-stl](samples/post/post-i2c-test-mtb-stl/README.rst) | I2C master/slave communication | PSC3M5, PSoC4 |
 | [post-spi-test-mtb-stl](samples/post/post-spi-test-mtb-stl/README.rst) | SPI MOSI-to-MISO loopback | PSC3M5, PSoC4 |

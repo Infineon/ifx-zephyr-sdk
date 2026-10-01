@@ -107,9 +107,8 @@
 		 * Clock: counter0_0 -> peri_clk_div5 (assigned on counter node above)
 		 * IRQ: inherited from parent tcpwm0_0 (IRQ 16)
 		 *
-		 * wdt-ignore-bits: Controls WDT match period for cross-check.
-		 *   Higher values -> coarser WDT period -> wider tolerance.
-		 *   3 = ignore lower 3 bits of WDT counter.
+		 * wdt-ignore-bits: Ignore the most-significant counter bits.
+		 *   3 gives a 13-bit counter; higher values shorten its period.
 		 */
 		clock_test: tcpwm_clk_test {
 			tcpwm = <&counter0_0>;
