@@ -1,0 +1,121 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
+ * SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Board Requirements (jumper wires between the listed port pins):
+ * - UART Loop Back Test:     connect P3.3 (TX) -> P3.2 (RX)
+ * - UART Communication Test: connect P7.1 (master TX) -> P2.2 (slave RX)
+ *                            connect P2.3 (slave TX)   -> P7.2 (master RX)
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/* UART Communication data transfer self test */
+
+/* Master UART communication test */
+&scb2 {
+	compatible = "infineon,uart";
+	status = "okay";
+	/* Drop SPI child-addressing cells from the board's arduino_spi. */
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
+	current-speed = <115200>;
+	clocks = <&peri0_group4_8bit_2>;
+	pinctrl-0 = <&p7_1_scb2_uart_tx &p7_2_scb2_uart_rx>;
+	pinctrl-names = "default";
+};
+
+&p7_1_scb2_uart_tx {
+	drive-push-pull;
+};
+
+&p7_2_scb2_uart_rx {
+	input-enable;
+};
+
+&peri0_group4_8bit_2 {
+	status = "okay";
+	clock-div = <86>;
+};
+
+/* Slave UART communication test */
+&scb1 {
+	compatible = "infineon,uart";
+	status = "okay";
+	current-speed = <115200>;
+	clocks = <&peri0_group4_16_5bit_2>;
+	pinctrl-0 = <&p2_3_scb1_uart_tx &p2_2_scb1_uart_rx>;
+	pinctrl-names = "default";
+};
+
+&p2_3_scb1_uart_tx {
+	drive-push-pull;
+};
+
+&p2_2_scb1_uart_rx {
+	input-enable;
+};
+
+&peri0_group4_16_5bit_2 {
+	status = "okay";
+	clock-div = <86>;
+};
+
+/* Timer UART communication test */
+&tcpwm0_3 {
+	status = "okay";
+};
+
+&counter0_3 {
+	status = "okay";
+	clocks = <&peri0_group0_16bit_0>;
+};
+
+&peri0_group0_16bit_0 {
+	status = "okay";
+	clock-div = <48000>;
+};
+
+/* UART Loop Back self test */
+&scb4 {
+	compatible = "infineon,uart";
+	status = "okay";
+	current-speed = <115200>;
+	clocks = <&peri0_group4_8bit_1>;
+	pinctrl-0 = <&p3_3_scb4_uart_tx &p3_2_scb4_uart_rx>;
+	pinctrl-names = "default";
+};
+
+&p3_3_scb4_uart_tx {
+	drive-push-pull;
+};
+
+&p3_2_scb4_uart_rx {
+	input-enable;
+};
+
+&peri0_group4_8bit_1 {
+	status = "okay";
+	clock-div = <86>;
+};
+
+/ {
+	mtb_stl: mtb_stl {
+		compatible = "infineon,mtb-stl";
+		status = "okay";
+
+		uart_communication_test: uart_communication_test {
+			scb = <&scb2>;
+			scb-slave = <&scb1>;
+			tcpwm = <&counter0_3>;
+		};
+
+		uart_loopback_test: scb_test_uart_lp {
+			scb = <&scb4>;
+		};
+	};
+};

@@ -11,7 +11,7 @@
  * - UART Communication Test: connect J5.14 (P7.1, master TX) -> J5.13 (P8.1, slave RX)
  *                            connect J5.17 (P8.3, slave TX)  -> J5.20 (P7.2, master RX)
  *
- * scb1 is the SWD debug port and scb3 is the console UART.
+ * scb3 remains the console UART.
  */
 
 #include <zephyr/dt-bindings/gpio/gpio.h>
