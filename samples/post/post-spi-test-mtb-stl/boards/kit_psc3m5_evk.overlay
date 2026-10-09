@@ -12,7 +12,7 @@
 
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
-/* SPI internal loopback self test: scb2 as SPI master */
+/* SPI physical loopback self-test: scb2 as SPI master */
 &scb2 {
 	compatible = "infineon,spi";
 	status = "okay";
