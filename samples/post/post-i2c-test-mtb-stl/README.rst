@@ -10,13 +10,20 @@ self-test results using ``post_get_summary()`` in ``main()`` after boot POST.
 Hardware Setup
 **************
 
-Use ``kit_psc3m5_evk`` or ``cy8cproto_041tp`` with the MTB-STL module available
-in the west workspace. Wire the two on-chip SCBs to the same bus before reset:
+Use ``kit_psc3m5_evk``, ``kit_psc3m6_eval``, or ``cy8cproto_041tp`` with the
+MTB-STL module available in the west workspace. Power off the board before
+wiring the two on-chip SCBs to the same bus:
 
 * PSC3M5: connect master SCL P7.0 (J5.18) to slave SCL P8.1 (J5.13), and
   master SDA P7.1 (J5.14) to slave SDA P8.3 (J5.17).
+* PSC3M6: connect SCB2 master SCL P7.0 (J21.41) to SCB0 slave SCL P9.0
+  (J20.46), and master SDA P7.1 (J21.45) to slave SDA P9.2 (J20.48).
 * CY8CPROTO-041TP: connect master SCL P6.3 to slave SCL P2.0, and master SDA
   P6.4 to slave SDA P2.1.
+
+PSC3M6 header locations follow Table 3 of the `KIT_PSC3M6_EVAL user guide
+<https://www.infineon.com/assets/row/public/documents/non-assigned/44/infineon-kit-psc3m6-eval-user-guide-usermanual-en.pdf>`_
+(document ``002-42834 Rev. *A``).
 
 Fit bus pull-ups, typically 2.2 to 4.7 kOhm to the board's I/O supply, if they
 are not already present. Disconnect other devices that could drive this test
@@ -38,6 +45,10 @@ its divider but does not calculate a divider value. The sample supplies a
   The board configures HF2; the overlay configures HF4. SCB2 uses group 4/HF2,
   and SCB5 uses group 6/HF4. Each peripheral divider uses ``clock-div = <40>``
   to obtain 80 MHz / 40 = 2 MHz.
+* PSC3M6: SCB2 and SCB0 both use group 4/HF2, which runs at 48 MHz with
+  the default board startup. Both peripheral dividers use ``clock-div = <24>``
+  to obtain 2 MHz. The test's 16-cycle low and high phases produce 62.5 kHz
+  SCL, within the slave's 100 kHz limit.
 * CY8CPROTO-041TP: each peripheral divider uses ``clock-div = <24>`` to obtain
   48 MHz / 24 = 2 MHz from HFCLK.
 
@@ -88,7 +99,8 @@ From the west workspace root:
      ifx-zephyr-sdk/samples/post/post-i2c-test-mtb-stl
    west flash -d build-post-i2c
 
-Use ``-b cy8cproto_041tp`` with a separate build directory for the PSoC4 board.
+Use ``-b kit_psc3m6_eval`` for PSC3M6 or ``-b cy8cproto_041tp`` for PSoC4,
+with a separate build directory for each board.
 
 Results
 *******
