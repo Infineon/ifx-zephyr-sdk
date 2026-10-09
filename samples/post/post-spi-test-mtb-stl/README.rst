@@ -10,11 +10,17 @@ self-test results using ``post_get_summary()`` in ``main()`` after boot POST.
 Hardware Setup
 **************
 
-Use ``kit_psc3m5_evk`` or ``cy8cproto_041tp`` with the MTB-STL module available
-in the west workspace. Set up MOSI-to-MISO loopback before reset:
+Use ``kit_psc3m5_evk``, ``kit_psc3m6_eval``, or ``cy8cproto_041tp`` with the
+MTB-STL module available in the west workspace. Set up MOSI-to-MISO loopback
+before reset:
 
 * PSC3M5: connect P7.1 (MOSI, J5.14) to P7.2 (MISO, J5.20) on SCB2.
+* PSC3M6: connect P7.1 (MOSI, J21.45) to P7.2 (MISO, J21.43) on SCB2.
 * CY8CPROTO-041TP: connect P1.5 (MOSI) to P1.6 (MISO) on SCB1.
+
+PSC3M6 header locations follow Table 3 of the `KIT_PSC3M6_EVAL user guide
+<https://www.infineon.com/assets/row/public/documents/non-assigned/44/infineon-kit-psc3m6-eval-user-guide-usermanual-en.pdf>`_
+(document ``002-42834 Rev. *A``).
 
 Disconnect external SPI devices that could drive MISO during the test.
 The board overlays configure the SCB, clock, and pin assignments. Connect the
@@ -53,7 +59,8 @@ From the west workspace root:
      ifx-zephyr-sdk/samples/post/post-spi-test-mtb-stl
    west flash -d build-post-spi
 
-Use ``-b cy8cproto_041tp`` with a separate build directory for the PSoC4 board.
+Use ``-b kit_psc3m6_eval/psc3m6ges3ahq1`` for PSC3M6 or
+``-b cy8cproto_041tp`` for PSoC4, with a separate build directory.
 
 Results
 *******
