@@ -1,0 +1,92 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
+ * SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Board Requirements:
+ * - Connect master SCL P7.0 (J21.41) to slave SCL P9.0 (J20.46).
+ * - Connect master SDA P7.1 (J21.45) to slave SDA P9.2 (J20.48).
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+i2c2: &scb2 {
+	compatible = "infineon,i2c";
+	status = "okay";
+	zephyr,deferred-init;
+	clock-frequency = <100000>;
+	clocks = <&peri0_group4_16bit_0>;
+	pinctrl-0 = <&p7_0_scb2_i2c_scl &p7_1_scb2_i2c_sda>;
+	pinctrl-names = "default";
+	#address-cells = <1>;
+	#size-cells = <0>;
+};
+
+i2c0: &scb0 {
+	compatible = "infineon,i2c";
+	status = "okay";
+	zephyr,deferred-init;
+	clock-frequency = <100000>;
+	clocks = <&peri0_group4_16_5bit_1>;
+	pinctrl-0 = <&p9_0_scb0_i2c_scl &p9_2_scb0_i2c_sda>;
+	pinctrl-names = "default";
+	#address-cells = <1>;
+	#size-cells = <0>;
+};
+
+&p7_0_scb2_i2c_scl {
+	bias-pull-up;
+	input-enable;
+};
+
+&p7_1_scb2_i2c_sda {
+	bias-pull-up;
+	input-enable;
+};
+
+&p9_0_scb0_i2c_scl {
+	bias-pull-up;
+	input-enable;
+};
+
+&p9_2_scb0_i2c_sda {
+	bias-pull-up;
+	input-enable;
+};
+
+&gpio_prt9 {
+	status = "okay";
+};
+
+&peri0_group4_16bit_0 {
+	status = "okay";
+	clock-div = <24>;
+};
+
+&peri0_group4_16_5bit_1 {
+	status = "okay";
+	clock-div = <24>;
+};
+
+/ {
+	mtb_stl: mtb_stl {
+		compatible = "infineon,mtb-stl";
+		status = "okay";
+
+		i2c_test: scb_test {
+			scb = <&scb2>;
+			scb-slave = <&scb0>;
+			i2c-test-slave-addrs = <8>;
+			i2c-test-slave-addrs-mask = <254>;
+			i2c-master-lp-duty-cycle = <16>;
+			i2c-master-hp-duty-cycle = <16>;
+			i2c-slave-use-rxfifo;
+			i2c-slave-use-txfifo;
+			i2c-master-use-rxfifo;
+			i2c-master-use-txfifo;
+		};
+	};
+};
