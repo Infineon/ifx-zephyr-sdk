@@ -7,8 +7,9 @@
 
 /*
  * Board Requirements:
- * - UART Loop Back Test (connect p2.0 -> p2.1)
- * - UART Communication Test (connect p4.0 -> p2.5 & p4.1 -> p2.4)
+ * - UART Loop Back Test:     connect P2.1 (TX) -> P2.0 (RX)
+ * - UART Communication Test: connect P4.1 (master TX) -> P2.4 (slave RX)
+ *                            connect P2.5 (slave TX)   -> P4.0 (master RX)
  */
 
 /* Uart Communication Data transfer self test */

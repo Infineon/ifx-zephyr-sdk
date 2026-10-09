@@ -11,12 +11,16 @@ communication test results using ``post_get_summary()`` after boot POST.
 Hardware Setup
 **************
 
-Use ``kit_psc3m5_evk`` or ``cy8cproto_041tp`` with the MTB-STL module available
-in the west workspace. Fit the following jumpers before reset:
+Use ``kit_psc3m5_evk``, ``kit_psc3m6_eval``, or ``cy8cproto_041tp`` with the
+MTB-STL module available in the west workspace. Fit the following jumpers
+before reset:
 
 * PSC3M5 loopback: P3.3 TX (J5.29) to P3.2 RX (J5.31).
 * PSC3M5 communication: P7.1 master TX (J5.14) to P8.1 slave RX (J5.13),
   and P8.3 slave TX (J5.17) to P7.2 master RX (J5.20).
+* PSC3M6 loopback: P3.3 TX to P3.2 RX.
+* PSC3M6 communication: P7.1 master TX to P2.2 slave RX, and P2.3 slave TX
+  to P7.2 master RX.
 * CY8CPROTO-041TP loopback: P2.1 TX to P2.0 RX.
 * CY8CPROTO-041TP communication: P4.1 master TX to P2.4 slave RX, and
   P2.5 slave TX to P4.0 master RX.
@@ -24,6 +28,11 @@ in the west workspace. Fit the following jumpers before reset:
 The test UARTs are separate from the console. Do not attach another transmitter
 to the test pins. Connect the board's serial console before resetting it to
 capture boot results.
+
+On PSC3M6, the communication master SCB2 uses the dedicated
+``peri0_group4_8bit_2`` divider. The board's ``peri0_group4_16_5bit_1``
+remains reserved for I2C0, whose driver may reprogram it when configuring
+the bus speed.
 
 Test Coverage and Recovery
 **************************
@@ -69,7 +78,8 @@ From the west workspace root:
      ifx-zephyr-sdk/samples/post/post-uart-test-mtb-stl
    west flash -d build-post-uart
 
-Use ``-b cy8cproto_041tp`` with a separate build directory for the PSoC4 board.
+Use ``-b kit_psc3m6_eval/psc3m6ges3ahq1`` for PSC3M6 or
+``-b cy8cproto_041tp`` for PSoC4, with a separate build directory.
 
 Results
 *******
