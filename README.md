@@ -119,7 +119,7 @@ limitations.
 | [post-tcpwm-test-mtb-stl](samples/post/post-tcpwm-test-mtb-stl/README.rst) | Counter, PWM duty cycle and PWM gate/kill | PSC3M5, PSC3M6, PSoC4 |
 | [post-i2c-test-mtb-stl](samples/post/post-i2c-test-mtb-stl/README.rst) | I2C master/slave communication | PSC3M5, PSoC4 |
 | [post-spi-test-mtb-stl](samples/post/post-spi-test-mtb-stl/README.rst) | SPI MOSI-to-MISO loopback | PSC3M5, PSoC4 |
-| [post-uart-test-mtb-stl](samples/post/post-uart-test-mtb-stl/README.rst) | UART loopback and master/slave communication | PSC3M5, PSoC4 |
+| [post-uart-test-mtb-stl](samples/post/post-uart-test-mtb-stl/README.rst) | UART loopback and master/slave communication | PSC3M5, PSC3M6, PSoC4 |
 | [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal stimulus on PSC3M5 or external input on PSoC4 | PSC3M5, PSoC4 |
 | [post-comparator-test-mtb-stl](samples/post/post-comparator-test-mtb-stl/README.rst) | LPCOMP output compared with the configured expected level | PSC3M5 |
 | [post-dac-test-mtb-stl](samples/post/post-dac-test-mtb-stl/README.rst) | DAC zero, midpoint and full-scale values measured through ADC | PSC3M5 |
