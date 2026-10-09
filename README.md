@@ -117,7 +117,7 @@ limitations.
 |--------|-------|----------------------|
 | [post-mtb-stl](samples/post/post-mtb-stl/README.rst) | CPU, RAM/stack/flash, GPIO, watchdog, interrupt, clock, DMA and startup registers; FPU on PSC3M5/PSC3M6 | PSC3M5, PSC3M6, PSoC4 |
 | [post-tcpwm-test-mtb-stl](samples/post/post-tcpwm-test-mtb-stl/README.rst) | Counter, PWM duty cycle and PWM gate/kill | PSC3M5, PSC3M6, PSoC4 |
-| [post-i2c-test-mtb-stl](samples/post/post-i2c-test-mtb-stl/README.rst) | I2C master/slave communication | PSC3M5, PSoC4 |
+| [post-i2c-test-mtb-stl](samples/post/post-i2c-test-mtb-stl/README.rst) | I2C master/slave communication | PSC3M5, PSC3M6, PSoC4 |
 | [post-spi-test-mtb-stl](samples/post/post-spi-test-mtb-stl/README.rst) | SPI MOSI-to-MISO loopback | PSC3M5, PSC3M6, PSoC4 |
 | [post-uart-test-mtb-stl](samples/post/post-uart-test-mtb-stl/README.rst) | UART loopback and master/slave communication | PSC3M5, PSC3M6, PSoC4 |
 | [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal stimulus on PSC3M5 or external input on PSoC4 | PSC3M5, PSoC4 |
