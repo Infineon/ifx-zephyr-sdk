@@ -109,8 +109,8 @@ root (`workspace\`).
 
 The [POST samples](samples/post) use the `ifx-zephyr-stl` module for the generic
 POST framework and Infineon's MTB-STL adaptation. The following eight samples
-are included. Board names below refer to PSC3M5 (`kit_psc3m5_evk`) and PSoC4
-(`cy8cproto_041tp`); each sample's README describes its hardware setup and test
+are included. Board names below refer to PSC3M5 (`kit_psc3m5_evk`), PSC3M6
+(`kit_psc3m6_eval`), and PSoC4 (`cy8cproto_041tp`); each sample's README describes its hardware setup and test
 limitations.
 
 | Sample | Tests | Board configurations |
@@ -120,7 +120,7 @@ limitations.
 | [post-i2c-test-mtb-stl](samples/post/post-i2c-test-mtb-stl/README.rst) | I2C master/slave communication | PSC3M5, PSC3M6, PSoC4 |
 | [post-spi-test-mtb-stl](samples/post/post-spi-test-mtb-stl/README.rst) | SPI MOSI-to-MISO loopback | PSC3M5, PSC3M6, PSoC4 |
 | [post-uart-test-mtb-stl](samples/post/post-uart-test-mtb-stl/README.rst) | UART loopback and master/slave communication | PSC3M5, PSC3M6, PSoC4 |
-| [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal stimulus on PSC3M5 or external input on PSoC4 | PSC3M5, PSoC4 |
+| [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal CSG DAC stimulus on PSC3M5/PSC3M6 or external input on PSoC4 | PSC3M5, PSC3M6, PSoC4 |
 | [post-comparator-test-mtb-stl](samples/post/post-comparator-test-mtb-stl/README.rst) | LPCOMP output compared with the configured expected level | PSC3M5 |
 | [post-dac-test-mtb-stl](samples/post/post-dac-test-mtb-stl/README.rst) | DAC zero, midpoint and full-scale values measured through ADC | PSC3M5 |
 
@@ -154,6 +154,13 @@ For peripheral samples with a PSoC4 board configuration in the table, replace
 `-b kit_psc3m5_evk` with `-b cy8cproto_041tp` and use a separate build directory,
 such as `-d build-post-i2c-psoc4`. Comparator and DAC samples only provide PSC3M5
 board configurations.
+
+For the PSC3M6 internal ADC test, use a Zephyr revision with MCPASS v3
+SAR ADC and CSG MFD/DAC support:
+
+```bat
+west build -b kit_psc3m6_eval/psc3m6ges3ahq1 -d build-post-adc-m6 ifx-zephyr-sdk/samples/post/post-adc-test-mtb-stl
+```
 
 The SDK manifest lists `ifx-zephyr-stl` for this integration. Its revision
 includes both the POST integration and the unchanged MTB-STL vendor assets
