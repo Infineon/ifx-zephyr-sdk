@@ -1,0 +1,58 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
+ * SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/mfd/infineon-hppass.h>
+
+&hppass_analog0 {
+	trig-in-1-type = <IFX_HPPASS_TR_FW_PULSE>;
+};
+
+&peri0_group0_16bit_0 {
+	status = "okay";
+	clock-div = <2>;
+};
+
+&csg0 {
+	status = "okay";
+	clocks = <&peri0_group0_16bit_0>;
+};
+
+&csg_dac0 {
+	status = "okay";
+};
+
+&adc0 {
+	status = "okay";
+	ref-internal-source;
+
+	channel@11 {
+		reg = <17>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+		zephyr,input-positive = <17>;
+	};
+};
+
+/ {
+	zephyr,user {
+		io-channels = <&adc0 17>;
+	};
+
+	mtb_stl: mtb_stl {
+		compatible = "infineon,mtb-stl";
+		status = "okay";
+
+		analog_test: adc_hppass_test {
+			adc = <&adc0>;
+			csg = <&csg0>;
+			dac-slice = <0>;
+		};
+	};
+};
