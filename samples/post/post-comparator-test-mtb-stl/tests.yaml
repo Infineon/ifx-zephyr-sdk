@@ -1,6 +1,6 @@
 sample:
   name: POST Comparator MTB-STL Sample
-  description: Demonstrates POST with MTB-STL LPCOMP comparator tests
+  description: Checks LPCOMP LOW and HIGH using a GPIO-driven resistor divider
 
 common:
   tags:
@@ -9,13 +9,18 @@ common:
     - mtb-stl
   platform_allow:
     - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
   integration_platforms:
     - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
 
 tests:
   sample.post.mtb_stl.comparator:
     harness: console
     harness_config:
-      type: one_line
+      type: multi_line
+      ordered: true
       regex:
+        - "LPCOMP LOW output verified"
+        - "LPCOMP HIGH output verified"
         - "POST summary: [1-9][0-9]* passed, 0 failed, 0 skipped$"
