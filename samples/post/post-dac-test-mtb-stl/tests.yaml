@@ -7,15 +7,32 @@ common:
     - post
     - self-test
     - mtb-stl
-  platform_allow:
-    - kit_psc3m5_evk
-  integration_platforms:
-    - kit_psc3m5_evk
 
 tests:
   sample.post.mtb_stl.dac:
+    platform_allow:
+      - kit_psc3m5_evk
+    integration_platforms:
+      - kit_psc3m5_evk
     harness: console
     harness_config:
       type: one_line
       regex:
+        - "POST summary: [1-9][0-9]* passed, 0 failed, 0 skipped$"
+
+  sample.post.mtb_stl.dac.psc3m6:
+    platform_allow:
+      - kit_psc3m6_eval/psc3m6ges3ahq1
+    integration_platforms:
+      - kit_psc3m6_eval/psc3m6ges3ahq1
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - "Standalone DAC0 code 1365 verified"
+        - "Standalone DAC0 code 2730 verified"
+        - "Standalone DAC1 code 1365 verified"
+        - "Standalone DAC1 code 2730 verified"
+        - "Standalone DAC POST handoff complete"
         - "POST summary: [1-9][0-9]* passed, 0 failed, 0 skipped$"

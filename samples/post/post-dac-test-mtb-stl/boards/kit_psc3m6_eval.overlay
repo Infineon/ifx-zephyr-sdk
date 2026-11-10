@@ -1,0 +1,42 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
+ * SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&hppass_analog0 {
+	status = "okay";
+	zephyr,deferred-init;
+};
+
+&adc0 {
+	status = "disabled";
+};
+
+&csg0 {
+	status = "disabled";
+};
+
+&dac0 {
+	status = "okay";
+	zephyr,deferred-init;
+	power-mode = <3>;
+};
+
+&dac1 {
+	status = "okay";
+	zephyr,deferred-init;
+	power-mode = <3>;
+};
+
+/ {
+	mtb_stl: mtb_stl {
+		compatible = "infineon,mtb-stl";
+		status = "okay";
+
+		dac_test: dac_hppass_test {
+			dacs = <&dac0 &dac1>;
+		};
+	};
+};
