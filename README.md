@@ -122,7 +122,7 @@ limitations.
 | [post-uart-test-mtb-stl](samples/post/post-uart-test-mtb-stl/README.rst) | UART loopback and master/slave communication | PSC3M5, PSC3M6, PSoC4 |
 | [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal CSG DAC stimulus on PSC3M5/PSC3M6 or external input on PSoC4 | PSC3M5, PSC3M6, PSoC4 |
 | [post-comparator-test-mtb-stl](samples/post/post-comparator-test-mtb-stl/README.rst) | LPCOMP LOW and HIGH checks using a wired GPIO-driven resistor divider | PSC3M5, PSC3M6 |
-| [post-dac-test-mtb-stl](samples/post/post-dac-test-mtb-stl/README.rst) | DAC zero, midpoint and full-scale values measured through ADC | PSC3M5 |
+| [post-dac-test-mtb-stl](samples/post/post-dac-test-mtb-stl/README.rst) | CSG DAC three-point check on PSC3M5; standalone R2R DAC0/DAC1 two-point checks on PSC3M6 | PSC3M5, PSC3M6 |
 
 After completing workspace setup above, run the following from the workspace
 root with the Python environment activated:
@@ -152,8 +152,7 @@ west build -b kit_psc3m5_evk -d build-post-dac ifx-zephyr-sdk/samples/post/post-
 
 For peripheral samples with a PSoC4 board configuration in the table, replace
 `-b kit_psc3m5_evk` with `-b cy8cproto_041tp` and use a separate build directory,
-such as `-d build-post-i2c-psoc4`. The DAC sample only provides a PSC3M5
-board configuration. The comparator sample supports PSC3M5 and PSC3M6 with
+such as `-d build-post-i2c-psoc4`. The comparator sample supports PSC3M5 and PSC3M6 with
 the GPIO-driven resistor divider described in its README; both input
 polarities are checked automatically.
 
@@ -166,6 +165,16 @@ SAR ADC and CSG MFD/DAC support:
 
 ```bat
 west build -b kit_psc3m6_eval/psc3m6ges3ahq1 -d build-post-adc-m6 ifx-zephyr-sdk/samples/post/post-adc-test-mtb-stl
+```
+
+The PSC3M6 DAC sample requires an `ifx-zephyr-stl` revision with standalone
+DAC POST support and a Zephyr revision with standalone HPPASS DAC driver
+support, not just CSG DAC support. It reserves the whole HPPASS subsystem
+for boot testing, then initializes the normal DAC drivers only after PASS
+and cleanup:
+
+```bat
+west build -b kit_psc3m6_eval/psc3m6ges3ahq1 -d build-post-dac-m6 ifx-zephyr-sdk/samples/post/post-dac-test-mtb-stl
 ```
 
 The SDK manifest lists `ifx-zephyr-stl` for this integration. Its revision
