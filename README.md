@@ -98,7 +98,7 @@ root (`workspace\`).
 
 | Sample | Description |
 |--------|-------------|
-| [MTB-STL POST tests](#mtb-stl-post-tests) | Eight power-on self-test samples running Infineon MTB-STL safety tests on PSC3M5, PSC3M6, and PSoC4; board coverage varies by sample |
+| [MTB-STL POST tests](#mtb-stl-post-tests) | Nine power-on self-test samples running Infineon MTB-STL safety tests on PSC3M5, PSC3M6, and PSoC4; board coverage varies by sample |
 | [emusb/vendor_bulk](#emusbvendor_bulk) | High-speed USB vendor-class bulk device on PSE84 using SEGGER emUSB-Device |
 | [lvgl-7in](#lvgl-7in)\* | LVGL display sample for the PSE84 Eval Kit's 7″ Waveshare display |
 | [ml-middleware](#ml-middleware)\* | DEEPCRAFT Studio model on PSE84 through the Infineon ML Middleware (NNLite or Ethos-U55) |
@@ -108,10 +108,10 @@ root (`workspace\`).
 ### MTB-STL POST tests
 
 The [POST samples](samples/post) use the `ifx-zephyr-stl` module for the generic
-POST framework and Infineon's MTB-STL adaptation. The following eight samples
+POST framework and Infineon's MTB-STL adaptation. The following nine samples
 are included. Board names below refer to PSC3M5 (`kit_psc3m5_evk`), PSC3M6
-(`kit_psc3m6_eval`), and PSoC4 (`cy8cproto_041tp`); each sample's README describes its hardware setup and test
-limitations.
+(`kit_psc3m6_eval`), and PSoC4 (`cy8cproto_041tp`); each sample's README
+describes its hardware setup and test limitations.
 
 | Sample | Tests | Board configurations |
 |--------|-------|----------------------|
@@ -123,6 +123,7 @@ limitations.
 | [post-adc-test-mtb-stl](samples/post/post-adc-test-mtb-stl/README.rst) | ADC with internal CSG DAC stimulus on PSC3M5/PSC3M6 or external input on PSoC4 | PSC3M5, PSC3M6, PSoC4 |
 | [post-comparator-test-mtb-stl](samples/post/post-comparator-test-mtb-stl/README.rst) | LPCOMP LOW and HIGH checks using a wired GPIO-driven resistor divider | PSC3M5, PSC3M6 |
 | [post-dac-test-mtb-stl](samples/post/post-dac-test-mtb-stl/README.rst) | CSG DAC three-point check on PSC3M5; standalone R2R DAC0/DAC1 two-point checks on PSC3M6 | PSC3M5, PSC3M6 |
+| [post-canfd-test-mtb-stl](samples/post/post-canfd-test-mtb-stl/README.rst) | Boot-only CAN FD internal loopback, then a Zephyr FD/BRS handoff check; hardware validation pending | PSC3M5, PSC3M6 |
 
 After completing workspace setup above, run the following from the workspace
 root with the Python environment activated:
@@ -148,6 +149,7 @@ west build -b kit_psc3m5_evk -d build-post-uart ifx-zephyr-sdk/samples/post/post
 west build -b kit_psc3m5_evk -d build-post-adc ifx-zephyr-sdk/samples/post/post-adc-test-mtb-stl
 west build -b kit_psc3m5_evk -d build-post-comparator ifx-zephyr-sdk/samples/post/post-comparator-test-mtb-stl
 west build -b kit_psc3m5_evk -d build-post-dac ifx-zephyr-sdk/samples/post/post-dac-test-mtb-stl
+west build -b kit_psc3m5_evk -d build-post-canfd ifx-zephyr-sdk/samples/post/post-canfd-test-mtb-stl
 ```
 
 For peripheral samples with a PSoC4 board configuration in the table, replace
@@ -175,6 +177,12 @@ and cleanup:
 
 ```bat
 west build -b kit_psc3m6_eval/psc3m6ges3ahq1 -d build-post-dac-m6 ifx-zephyr-sdk/samples/post/post-dac-test-mtb-stl
+```
+
+The CAN FD sample supports PSC3M5 and PSC3M6 only. For PSC3M6, use:
+
+```bat
+west build -b kit_psc3m6_eval/psc3m6ges3ahq1 -d build-post-canfd-m6 ifx-zephyr-sdk/samples/post/post-canfd-test-mtb-stl
 ```
 
 The SDK manifest lists `ifx-zephyr-stl` for this integration. Its revision
