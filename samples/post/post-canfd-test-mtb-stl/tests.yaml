@@ -1,0 +1,26 @@
+sample:
+  name: POST CAN FD MTB-STL Sample
+  description: CAN FD internal-loopback POST and Zephyr driver handoff
+
+common:
+  tags:
+    - post
+    - self-test
+    - mtb-stl
+    - can
+  platform_allow:
+    - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
+  integration_platforms:
+    - kit_psc3m5_evk
+    - kit_psc3m6_eval/psc3m6ges3ahq1
+
+tests:
+  sample.post.mtb_stl.canfd:
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - "POST summary: 1 passed, 0 failed, 0 skipped$"
+        - "Zephyr CAN FD handoff check: PASS \\(64-byte FD/BRS loopback\\)"

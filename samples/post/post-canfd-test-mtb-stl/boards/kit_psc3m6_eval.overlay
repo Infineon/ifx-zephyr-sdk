@@ -1,0 +1,23 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Infineon Technologies AG,
+ * SPDX-FileCopyrightText: or an affiliate of Infineon Technologies AG. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&can1 {
+	zephyr,deferred-init;
+};
+
+/ {
+	mtb_stl: mtb_stl {
+		compatible = "infineon,mtb-stl";
+		status = "okay";
+
+		canfd_test: canfd_test {
+			canfd = <&can1>;
+			canfd-nominal-bitrate = <5 10 5 4>;
+			canfd-data-bitrate = <2 23 8 4>;
+		};
+	};
+};
