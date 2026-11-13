@@ -18,7 +18,7 @@ manifest:
     - name: ifx-zephyr
       remote: infineon-github
       repo-path: ifx-zephyr
-      revision: 5a9db6198d786edc3ef88c47bb41cb7cb33e9909
+      revision: wip/v4.5-2026-ww46
       import:
         # By using name-allowlist we can clone only the modules that are
         # strictly needed by the application.
@@ -26,7 +26,6 @@ manifest:
           - cmsis_6
           - hal_infineon
           - mbedtls
-          - mbedtls-3.6
           - mcuboot
           - tf-psa-crypto
           - zcbor
@@ -47,7 +46,7 @@ manifest:
     - name: hal_infineon
       remote: infineon-github
       repo-path: ifx-zephyr-hal_infineon
-      revision: 2a16709f98f47a7a823162c5731d6b4f63a7da72
+      revision: wip/v4.5-2026-ww46
       path: modules/hal/infineon
 
     # -----------------------------------------------------------------------
