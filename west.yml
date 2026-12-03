@@ -18,7 +18,7 @@ manifest:
     - name: ifx-zephyr
       remote: infineon-github
       repo-path: ifx-zephyr
-      revision: wip/v4.5-2026-ww46
+      revision: wip/2026-ww50
       import:
         # By using name-allowlist we can clone only the modules that are
         # strictly needed by the application.
@@ -40,13 +40,13 @@ manifest:
     - name: trusted-firmware-m
       remote: infineon-github
       repo-path: ifx-zephyr-trusted-firmware-m
-      revision: 01fe3f388f70bc580a0180da2363ab5e62e6941e
+      revision: wip/2026-ww48
       path: modules/tee/tf-m/trusted-firmware-m
 
     - name: hal_infineon
       remote: infineon-github
       repo-path: ifx-zephyr-hal_infineon
-      revision: wip/v4.5-2026-ww46
+      revision: wip/2026-ww48
       path: modules/hal/infineon
 
     # -----------------------------------------------------------------------
