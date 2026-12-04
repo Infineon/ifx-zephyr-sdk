@@ -22,4 +22,4 @@ tests:
     harness_config:
       type: one_line
       regex:
-        - "POST summary: [1-9][0-9]* passed, 0 failed, 0 skipped$"
+        - "POST summary: (15|16) passed, 0 failed, 0 skipped$"
