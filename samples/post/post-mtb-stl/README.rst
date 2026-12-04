@@ -25,6 +25,7 @@ Requirements
 * ``cy8cproto_041tp``, ``kit_psc3m5_evk``, or ``kit_psc3m6_eval``
 * The workspace and vendor assets prepared using the
   `SDK setup instructions <../../../README.md#mtb-stl-post-tests>`_
+* MTB-STL 3.7 or later, with the APSR, CONTROL and PRIMASK POST wrappers
 * A serial console connected before reset to capture boot results
 * A startup-register reference provisioned at the matching configuration
   checkpoint and preserved across flashing, as described below
@@ -43,6 +44,14 @@ All run at boot; only the entries noted below have runtime permission.
 
 * ``CONFIG_POST_MTB_STL_CPU_REGS`` / ``mtb_stl_cpu_regs``: CPU register
   checkerboard, not an exhaustive instruction test.
+* ``CONFIG_POST_MTB_STL_APSR`` / ``mtb_stl_apsr``: condition flag patterns
+  and conditional branches; N/Z/C/V on PSoC4, plus Q/GE on PSC3M5/PSC3M6.
+* ``CONFIG_POST_MTB_STL_CONTROL`` / ``mtb_stl_control``: MSP/PSP selection
+  and a test-stack write, plus FPCA/SFPA in the Secure FPU builds on PSC3.
+  It restores stack/control state but does not test the privilege bit.
+* ``CONFIG_POST_MTB_STL_PRIMASK`` / ``mtb_stl_primask``: interrupt-mask
+  register readback with zero and one, then restoration. This temporarily
+  enables maskable interrupts; it does not test interrupt delivery.
 * ``CONFIG_POST_MTB_STL_CPU_PC`` / ``mtb_stl_cpu_pc``: execution of helpers
   placed at the overlay's two flash addresses. Check the map file when
   changing those addresses; the linker reserves the intervening space.
@@ -88,6 +97,15 @@ the module but is not enabled by these board configurations. It tests the
 active main stack at boot, reserves twice the usable stack size for backup,
 preserves live frames, and destroys unused contents. Its exclusions and
 configuration constraints are documented in the memory-domain README.
+
+APSR, CONTROL and PRIMASK run only at boot in privileged Thread mode, just
+like the existing CPU register/PC/program-flow wrappers. The vendor code is
+unchanged and no watchdog management is added. CONTROL can stop indefinitely
+with interrupts disabled if stack/control restoration cannot be verified.
+The sample has no guaranteed running watchdog at this checkpoint; that
+failure needs manual reset. Production automatic recovery requires a
+separate watchdog ownership plan. Keep NMI/HardFault handlers free of FPU use
+during CONTROL's temporary FPCA changes to avoid corrupting a live FP context.
 
 PSC3M6 Memory Layout
 *******************
@@ -238,17 +256,19 @@ with a separate build directory for each board.
 Sample Output
 =============
 
-The summary format is shown below; counts depend on the board configuration
-and actual test results:
+The summary format is shown below. With the supplied configurations and all
+tests passing, expect 15 passes on PSoC4 or 16 on PSC3M5/PSC3M6 (FPU adds one).
+These are expected counts, not a claim of hardware validation:
 
 .. code-block:: console
 
    POST summary: <passed> passed, <failed> failed, <skipped> skipped
 
-Twister scenario ``sample.post.mtb_stl`` requires at least one passed test,
-zero failures (including errors), and zero skips. A startup banner alone does
-not pass. The board must have a matching startup reference before this
-scenario is run; an ordinary flash that erases it invalidates this prerequisite.
+Twister scenario ``sample.post.mtb_stl`` requires a summary with 15 or 16
+passes, zero failures (including errors), and zero skips. Individual test
+execution messages are not required. A startup banner alone does not pass.
+The board must have a matching startup reference before this scenario is run.
+An ordinary flash that erases it invalidates this prerequisite.
 ``CONFIG_POST_HALT_ON_FAILURE=n`` allows the application to report
 noncritical failures instead of treating arrival at ``main()`` as success.
 
@@ -271,7 +291,8 @@ the runtime flag does
 not remove their resource restrictions. Later runtime results do not change
 the summary line already printed by ``main()``. FAIL and ERROR both count as
 failures; SKIP is not a pass. Check that all expected entries are present:
-the harness's minimum of one pass does not prove full test selection.
+the harness accepts either board's pass count, not an exhaustive per-board
+test inventory.
 
 Configuration
 *************
